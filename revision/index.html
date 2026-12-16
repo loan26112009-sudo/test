@@ -259,6 +259,15 @@ td.e{color:var(--r);font-weight:700}
 <span class="tag">Exercice 4 · Grammaire</span>
 <h2>Le passé simple : deux tableaux et la liste des irréguliers</h2>
 <p>En espagnol, le passé simple (pretérito indefinido) sert tout le temps, même à l'oral, pour une action terminée dans le passé. Le piège principal : les <b>accents</b> sur le « yo » et le « él » des réguliers. Les irréguliers, eux, n'ont pas d'accent.</p>
+<div class="tip" style="background:var(--bg);border:3px solid var(--r)"><h3>Ta priorité absolue : ce que vous avez vu en classe</h3>
+<p>Le contrôle porte sur ce qui a été fait en cours. Donc dans l'ordre :</p>
+<ul>
+<li><b>1. Les verbes réguliers</b> (-AR et -ER/-IR) : c'est la base, la plus grande partie des points.</li>
+<li><b>2. Ser et ir</b> : fui, fuiste, fue, fuimos, fuisteis, fueron (la même chose pour les deux).</li>
+<li><b>3. Tener et estar</b> : tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron · estuve, estuviste, estuvo, estuvimos, estuvisteis, estuvieron.</li>
+<li><b>4. Ver</b> : vi, viste, vio, vimos, visteis, vieron.</li>
+</ul>
+<p>Tout le reste plus bas (hacer, decir, poder…), c'est du <b>bonus</b> : tu le regardes seulement si tu sais déjà les verbes ci-dessus par cœur. Une seule exception à reconnaître : <b>dieron</b> (dar) dans « los héroes que nos dieron patria ».</p></div>
 <div class="grid2">
 <div class="card"><h3>Verbes réguliers</h3>
 <div class="scroll"><table>
@@ -307,8 +316,9 @@ td.e{color:var(--r);font-weight:700}
 </ul></div>
 </div>
 
-<h3 style="margin-top:28px">Entraînement : 12 verbes au hasard</h3>
+<h3 style="margin-top:28px">Entraînement : 12 formes au hasard</h3>
 <p>Écris la forme au passé simple, puis « Corriger ». Les accents comptent : le quiz te prévient s'il en manque un.</p>
+<div class="bar" role="group" aria-label="Verbes du quiz"><button class="b" id="mCours" type="button" aria-pressed="true">Verbes vus en cours</button><button class="b o" id="mTout" type="button" aria-pressed="false">Tous les verbes (bonus)</button></div>
 <div class="bar"><button class="b" id="check" type="button">Corriger</button><button class="b o" id="newq" type="button">Nouvelle série</button><span class="score" id="score" aria-live="polite"></span></div>
 <div class="qz" id="quiz"></div>
 </div></section>
@@ -404,11 +414,13 @@ leer:["leí","leíste","leyó","leímos","leísteis","leyeron"],
 buscar:["busqué","buscaste","buscó","buscamos","buscasteis","buscaron"],
 llegar:["llegué","llegaste","llegó","llegamos","llegasteis","llegaron"]};
 const strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-let items=[];
+let items=[],mode='cours';
+const COURS=['luchar','llamar','celebrar','iniciar','levantar','salvar','nacer','vivir','descubrir','ser','ir','tener','estar','ver'];
 const hot=window.claude?.hot;
-const snap=()=>({items,vals:items.map((_,i)=>$('qa'+i)?.value||'')});
+const snap=()=>({mode,items,vals:items.map((_,i)=>$('qa'+i)?.value||'')});
 const build=(saved)=>{
-const keys=Object.keys(F),seen=new Set();items=saved?.items?.length?saved.items.filter(x=>F[x[0]]):[];
+if(saved?.mode)mode=saved.mode;setMode();
+const keys=mode==='cours'?COURS:Object.keys(F),seen=new Set();items=saved?.items?.length?saved.items.filter(x=>F[x[0]]):[];
 while(items.length<12){const v=keys[Math.floor(Math.random()*keys.length)],p=Math.floor(Math.random()*6),k=v+p;if(seen.has(k))continue;seen.add(k);items.push([v,p])}
 $('quiz').innerHTML=items.map(([v,p],i)=>`<div class="qi" id="qi${i}"><label for="qa${i}"><b>${v}</b> · ${P[p]}</label><input id="qa${i}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="es"><span class="fb" id="fb${i}"></span></div>`).join('');
 $('score').textContent='';
@@ -427,6 +439,9 @@ else{row.classList.add('ko');fb.textContent='Réponse : '+w}
 });
 $('score').textContent=ok+' / '+items.length;
 };
+function setMode(){[['mCours','cours'],['mTout','tout']].forEach(([id,m])=>{const b=$(id);b.classList.toggle('o',mode!==m);b.setAttribute('aria-pressed',mode===m)})}
+$('mCours').onclick=()=>{mode='cours';build();hot?.snapshot(snap)};
+$('mTout').onclick=()=>{mode='tout';build();hot?.snapshot(snap)};
 $('newq').onclick=()=>{build();hot?.snapshot(snap)};
 hot?.ready?hot.ready(d=>build(d)):build(hot?.data);
 
