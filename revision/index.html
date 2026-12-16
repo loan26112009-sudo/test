@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espagnol Secuencia 2 — 20/20</title>
+<meta name="claude:search" content="Fiche de révision interactive d'espagnol sur l'indépendance de l'Amérique latine : les trois Manuela, le Grito de Dolores, Simón Bolívar et le passé simple espagnol (pretérito indefinido). On y retourne des cartes questions-réponses, on s'entraîne à conjuguer avec un quiz corrigé et on coche un plan de révision. Style aux couleurs du drapeau mexicain, rouge, vert et rose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1512);--ink:light-dark(#14201b,#eef3f0);--mut:light-dark(#4b5a53,#a9b8b0);
+--g:light-dark(#006847,#0f7a55);--gd:light-dark(#00432e,#06281c);--r:light-dark(#ce1126,#ff5a68);
+--p:light-dark(#fde3ea,#3a1c25);--pk:light-dark(#f7b6c8,#a04a63);--card:light-dark(#f6f8f7,#16211c);--line:light-dark(#dde5e1,#263630)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(34px,6vw,54px)}h2{font-size:clamp(28px,4.4vw,42px)}h3{font-size:20px;line-height:1.2}
+p{margin:.3em 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--g);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.hero p{color:#e2f3ea;font-size:17px}
+.hero svg{width:100%;height:auto;max-height:440px}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:260px}}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.steps a{display:block;background:#ffffff1a;border:1px solid #ffffff38;border-radius:12px;padding:12px 14px;color:#fff;text-decoration:none}
+.steps a:hover,.steps a:focus-visible{background:#ffffff2e}
+.steps b{display:block;font-size:17px}.steps span{font-size:14px;color:#d4efe1}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--gd);display:flex;gap:4px;padding:8px max(5vw,16px)}
+nav.scroll a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;white-space:nowrap;flex:none}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:#ffffff26}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;background:var(--r);color:#fff;font-weight:700;border-radius:999px;padding:3px 12px;font-size:14px;margin-bottom:10px}
+.tip{background:var(--p);border-radius:14px;padding:16px 18px;margin:16px 0}
+.tip b{color:var(--r)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.grid2{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{color:var(--g)}
+:root[data-theme=dark] .card h3{color:#5fd3a1}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card h3{color:#5fd3a1}}
+.card ul{margin:.3em 0;padding-left:1.2em}.card li{margin:.25em 0}
+.es{font-weight:500}.fr{color:var(--mut);font-style:italic;font-size:15px}
+mark{background:var(--pk);color:inherit;border-radius:4px;padding:0 3px}
+.alt{background:var(--p)}
+.alt .card{background:var(--bg)}
+/* flashcards */
+.fc{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.q{all:unset;box-sizing:border-box;cursor:pointer;display:block;background:var(--bg);border:2px solid var(--pk);border-radius:14px;padding:16px;min-height:120px}
+.q:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.q .n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--r);color:#fff;font-weight:700;margin-right:8px;font-size:15px}
+.q .qq{font-weight:700;font-size:17px}
+.q .a{display:none;margin-top:10px;border-top:1px dashed var(--pk);padding-top:10px}
+.q.on .a{display:block}.q.on{border-color:var(--g)}
+.q .h{display:block;margin-top:8px;color:var(--mut);font-size:14px}.q.on .h{display:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button.b{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--g);color:#fff;cursor:pointer}
+button.b.o{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.b:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:6px 18px;margin-top:10px}
+.vocab div{padding:6px 0;border-bottom:1px solid var(--line)}
+/* timeline */
+.tl{display:grid;gap:8px;margin-top:10px}
+.tl div{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:start}
+.tl b{background:var(--g);color:#fff;border-radius:8px;text-align:center;padding:4px 0}
+.tl .k b{background:var(--r)}
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+th{background:var(--g);color:#fff}
+td.e{color:var(--r);font-weight:700}
+/* quiz */
+.qz{display:grid;gap:10px;margin-top:10px}
+.qi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,180px);gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.qi input{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.qi input:focus-visible{outline:3px solid var(--g);outline-offset:1px}
+.qi.ok{border-color:var(--g)}.qi.ok input{border-color:var(--g)}
+.qi.ko{border-color:var(--r)}.qi.ko input{border-color:var(--r)}
+.qi .fb{grid-column:1/-1;font-size:14px;display:none}.qi.ok .fb,.qi.ko .fb{display:block}
+.score{font-size:clamp(30px,5vw,46px);font-weight:800;color:var(--r)}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--g);flex:none;margin-top:2px}
+.foot{background:var(--gd);color:#d4efe1;font-size:14px}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="in">
+<div>
+<span class="tag">Contrôle demain · Secuencia 2 · De colonias a repúblicas</span>
+<h1>Ton plan pour aller chercher le 20/20</h1>
+<p>On connaît le sujet à l'avance. C'est un avantage énorme : 4 exercices, et chacun a sa stratégie. Le Grito de Dolores, c'est des points gratuits. Le passé simple, c'est de la mécanique. Les Manuela et Bolívar, c'est de la méthode. Clique sur un exercice et on y va.</p>
+<div class="steps">
+<a href="#ex1"><b>Ex. 1 · Las Manuelas</b><span>Compréhension écrite, 3 femmes</span></a>
+<a href="#ex2"><b>Ex. 2 · El Grito de Dolores</b><span>Mot pour mot, par cœur</span></a>
+<a href="#ex3"><b>Ex. 3 · Simón Bolívar</b><span>Compréhension orale</span></a>
+<a href="#ex4"><b>Ex. 4 · Pretérito indefinido</b><span>Réguliers + irréguliers</span></a>
+</div>
+</div>
+<svg viewBox="0 0 400 380" role="img" aria-label="La cloche de Dolores entre deux torches">
+<defs>
+<linearGradient id="bell" x1="0" x2="1"><stop offset="0" stop-color="#e9b949"/><stop offset="1" stop-color="#9a6b14"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ce1126"/><stop offset="1" stop-color="#ffcf4a"/></linearGradient>
+</defs>
+<circle cx="200" cy="180" r="170" fill="#00432e"/>
+<circle cx="200" cy="180" r="128" fill="#0a7a52"/>
+<rect x="60" y="40" width="280" height="22" rx="6" fill="#6b3f1d"/>
+<rect x="60" y="56" width="280" height="6" fill="#4a2a12"/>
+<rect x="192" y="62" width="16" height="22" fill="#4a2a12"/>
+<path d="M200 82 C150 84 138 130 132 200 C128 236 112 250 100 262 L300 262 C288 250 272 236 268 200 C262 130 250 84 200 82Z" fill="url(#bell)"/>
+<path d="M200 82 C228 86 244 120 252 190 C256 232 268 248 284 262 L300 262 C288 250 272 236 268 200 C262 130 250 84 200 82Z" fill="#7a520c" opacity=".55"/>
+<path d="M168 110 C160 150 156 200 150 240" stroke="#fff3c4" stroke-width="7" stroke-linecap="round" fill="none" opacity=".7"/>
+<rect x="96" y="256" width="208" height="16" rx="8" fill="#b07d1c"/>
+<circle cx="200" cy="290" r="18" fill="#6b4a0d"/>
+<path d="M200 272 L200 290" stroke="#4a2a12" stroke-width="6"/>
+<path d="M208 290 C230 310 236 336 226 366" stroke="#c9a46a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<text x="200" y="196" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="22" fill="#5a3b08">1810</text>
+<g><rect x="34" y="230" width="12" height="120" rx="4" fill="#6b3f1d"/><path d="M40 236 C20 212 30 186 40 160 C50 186 62 210 40 236Z" fill="url(#fl)"/></g>
+<g><rect x="354" y="230" width="12" height="120" rx="4" fill="#6b3f1d"/><path d="M360 236 C340 212 350 186 360 160 C370 186 382 210 360 236Z" fill="url(#fl)"/></g>
+<text x="200" y="30" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="20" fill="#fff">¡Viva México!</text>
+</svg>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#ex1">Las Manuelas</a><a href="#ex2">Grito de Dolores</a><a href="#ex3">Bolívar</a><a href="#ex4">Passé simple</a><a href="#bonus">Phrases qui rapportent</a><a href="#plan">Plan de ce soir</a>
+</nav>
+
+<!-- EX 1 -->
+<section class="band" id="ex1"><div class="in">
+<span class="tag">Exercice 1 · Compréhension écrite</span>
+<h2>Las tres Manuelas : 3 femmes, 3 rôles, 1 courage</h2>
+<p>Tu auras le texte sous les yeux, donc tu n'as pas à tout savoir par cœur. Mais si tu connais déjà l'histoire, tu lis 2× plus vite et tu repères les bonnes phrases tout de suite. Ce sont trois femmes de Quito (Équateur) qui ont joué un vrai rôle dans l'indépendance.</p>
+<div class="grid3">
+<div class="card"><h3>Manuela Cañizares</h3>
+<ul>
+<li class="es">Organiza en su casa la reunión secreta de los patriotas, la noche del 9 al 10 de agosto de 1809.</li>
+<li class="fr">Elle accueille chez elle la réunion secrète qui prépare le premier cri d'indépendance de Quito (10 août 1809).</li>
+<li><b>Rôle :</b> <span class="es">organizadora / anfitriona de la conspiración</span></li>
+<li><b>Courage :</b> quand les hommes hésitent, elle les secoue : <mark>«¡Cobardes! Hombres nacidos para la servidumbre, ¿de qué tenéis miedo?»</mark></li>
+</ul></div>
+<div class="card"><h3>Manuela Espejo</h3>
+<ul>
+<li class="es">Es enfermera y la primera periodista de Ecuador. Escribe con el seudónimo «Erophilia».</li>
+<li class="fr">Infirmière, première journaliste de l'Équateur, elle écrit sous un pseudonyme. Sœur d'Eugenio Espejo, précurseur de l'indépendance.</li>
+<li><b>Rôle :</b> <span class="es">difunde las ideas de libertad, defiende los derechos de las mujeres</span></li>
+<li><b>Courage :</b> elle <mark>critique les autorités coloniales et défend les femmes</mark> à une époque où c'était dangereux et interdit aux femmes.</li>
+</ul></div>
+<div class="card"><h3>Manuela Sáenz</h3>
+<ul>
+<li class="es">Lucha en las batallas (Pichincha, Ayacucho), es nombrada coronela. Es la compañera de Simón Bolívar.</li>
+<li class="fr">Elle combat sur le champ de bataille et devient colonelle. Compagne de Bolívar.</li>
+<li><b>Rôle :</b> <span class="es">«la Libertadora del Libertador»</span></li>
+<li><b>Courage :</b> le 25 septembre 1828 à Bogotá, elle <mark>sauve la vie de Bolívar</mark> pendant une tentative d'assassinat en l'aidant à fuir.</li>
+</ul></div>
+</div>
+
+<div class="grid2" style="margin-top:14px">
+<div class="tip"><h3>Méthode « surligne le courage »</h3>
+<p>Il y a probablement une phrase par Manuela. Cherche ces signaux dans le texte :</p>
+<ul>
+<li>des <b>verbes d'action forts</b> : luchar, combatir, salvar, enfrentar, desafiar, arriesgar, gritar</li>
+<li>des mots de <b>danger</b> : peligro, muerte, prisión, arriesgar su vida, a pesar de</li>
+<li>une <b>opposition</b> : «aunque…», «a pesar de…», «mientras los hombres…»</li>
+<li>une <b>réplique directe</b> entre guillemets ou avec «¡…!»</li>
+</ul>
+<p>Surligne la phrase entière, pas juste un mot. Et une couleur par Manuela si tu peux.</p></div>
+<div class="tip"><h3>Le but de l'auteur : la réponse prête</h3>
+<p class="es">«El objetivo del autor es rendir homenaje a estas tres mujeres y mostrar que las mujeres también tuvieron un papel importante en la independencia, aunque la historia las olvidó a menudo.»</p>
+<p class="fr">Le but de l'auteur est de rendre hommage à ces trois femmes et de montrer que les femmes aussi ont eu un rôle important dans l'indépendance, même si l'histoire les a souvent oubliées.</p>
+<p><b>Mots-clés à placer :</b> rendir homenaje · valorizar · el papel de las mujeres · olvidadas · heroínas</p></div>
+</div>
+
+<div class="card" style="margin-top:14px"><h3>Le modèle de réponse qui coche toutes les cases</h3>
+<p class="es">Se llama <b>Manuela Sáenz</b>. <b>Fue</b> una heroína de la independencia. Su papel <b>fue</b> luchar al lado de Bolívar. Es importante porque <b>salvó</b> la vida del Libertador.</p>
+<p class="fr">Nom → rôle → pourquoi c'est important. Et glisse un passé simple (fue, luchó, salvó, organizó) : c'est le temps du chapitre, le prof le remarque.</p>
+<div class="vocab">
+<div><b>la heroína</b> → l'héroïne</div><div><b>el papel</b> → le rôle</div><div><b>valiente</b> → courageuse</div><div><b>el valor / la valentía</b> → le courage</div>
+<div><b>luchar</b> → lutter</div><div><b>salvar</b> → sauver</div><div><b>la reunión secreta</b> → la réunion secrète</div><div><b>la periodista</b> → la journaliste</div>
+<div><b>la enfermera</b> → l'infirmière</div><div><b>la batalla</b> → la bataille</div><div><b>olvidar</b> → oublier</div><div><b>rendir homenaje</b> → rendre hommage</div>
+</div></div>
+</div></section>
+
+<!-- EX 2 -->
+<section class="band alt" id="ex2"><div class="in">
+<span class="tag">Exercice 2 · Le plus rentable de tout le contrôle</span>
+<h2>El Grito de Dolores : 8 questions, 8 réponses, zéro surprise</h2>
+<p>Mêmes questions, mot pour mot, sans le texte. Donc c'est 100 % mémoire. Le move : lis la question, réponds <b>à voix haute</b> en espagnol, puis touche la carte pour vérifier. Recommence jusqu'à zéro erreur. Les mots surlignés sont ceux que le prof cherche.</p>
+<div class="bar">
+<button class="b" id="showAll" type="button">Tout montrer</button>
+<button class="b o" id="hideAll" type="button">Tout cacher (mode test)</button>
+</div>
+<div class="fc" id="grito"></div>
+<div class="tip"><b>Astuce mémoire :</b> la logique de l'histoire tient en une phrase. <span class="es">«En México, el 16 de septiembre de 1810, el padre de la patria Miguel Hidalgo y Costilla llamó al pueblo a la sublevación: es el comienzo de la guerra de independencia, que se celebra cada año con fuegos artificiales y el himno nacional.»</span> Si tu connais cette phrase, tu retrouves les 8 réponses.</div>
+<h3>Vocabulario útil</h3>
+<div class="vocab" id="gvoc"></div>
+<div class="card" style="margin-top:14px"><h3>Si on te demande de parler de l'indépendance du Mexique (consigne 4)</h3>
+<ul>
+<li><b>Date :</b> nuit du 15 au 16 septembre 1810, à Dolores. Indépendance obtenue en 1821.</li>
+<li><b>Personnage :</b> el cura Miguel Hidalgo y Costilla, «el Padre de la Patria». Aussi José María Morelos et Doña Josefa Ortiz de Domínguez.</li>
+<li><b>Fait :</b> <span class="es">Hidalgo tocó la campana de la iglesia y llamó al pueblo a la sublevación contra la corona española.</span></li>
+<li><b>Commémorer :</b> el Grito (répété 3 fois), el himno nacional, los fuegos artificiales, la comida típica, la música y el baile, la Noche Mexicana.</li>
+<li><b>À ne pas confondre :</b> 1810 = independencia · 20 de noviembre de 1910 = revolución mexicana (Zapata, Villa, Carranza).</li>
+</ul></div>
+</div></section>
+
+<!-- EX 3 -->
+<section class="band" id="ex3"><div class="in">
+<span class="tag">Exercice 3 · Compréhension orale</span>
+<h2>Simón Bolívar : connais l'histoire avant d'écouter</h2>
+<p>En compréhension orale, tu ne comprends que ce que tu attends. Si tu as déjà ces infos en tête, chaque mot entendu devient un indice. Il y aura une question où tu racontes en français tout ce que tu as compris : plus tu donnes de détails précis (dates, lieux, noms), plus tu prends de points.</p>
+<div class="grid2">
+<div class="card"><h3>La fiche d'identité</h3>
+<ul>
+<li><b>Surnom :</b> <span class="es">«El Libertador»</span></li>
+<li><b>Né :</b> le 24 juillet 1783 à Caracas (Venezuela), dans une famille créole riche. Orphelin très jeune.</li>
+<li><b>Mort :</b> le 17 décembre 1830 à Santa Marta (Colombie), malade de la tuberculose.</li>
+<li><b>A libéré :</b> le Venezuela, la Colombie, l'Équateur, le Pérou et la Bolivie (le Panama faisait partie de la Colombie).</li>
+<li><b>La Bolivie</b> porte son nom.</li>
+<li><b>Son rêve :</b> <span class="es">la unidad de América Latina</span> — unir les nouveaux pays en une grande nation : <b>la Gran Colombia</b> (1819). Le rêve échoue, la Gran Colombia se divise en 1830.</li>
+</ul></div>
+<div class="card"><h3>Les dates clés</h3>
+<div class="tl">
+<div><b>1805</b><span>À Rome, il jure de libérer l'Amérique : <i>el juramento del Monte Sacro</i>.</span></div>
+<div><b>1815</b><span>Écrit la <i>Carta de Jamaica</i> : son projet pour l'Amérique.</span></div>
+<div class="k"><b>1819</b><span>Victoire de Boyacá. Création de la Gran Colombia.</span></div>
+<div><b>1821</b><span>Victoire de Carabobo : le Venezuela est libre.</span></div>
+<div><b>1824</b><span>Victoires de Junín et Ayacucho (avec Sucre) : le Pérou est libre.</span></div>
+<div><b>1825</b><span>Naissance de la Bolivie, nommée en son honneur.</span></div>
+<div class="k"><b>1830</b><span>Mort à Santa Marta.</span></div>
+</div></div>
+</div>
+<div class="grid2" style="margin-top:14px">
+<div class="tip"><h3>Les mots à reconnaître à l'oreille</h3>
+<div class="vocab">
+<div><b>nació</b> → il est né</div><div><b>murió</b> → il est mort</div><div><b>luchó</b> → il a lutté</div><div><b>liberó</b> → il a libéré</div>
+<div><b>venció</b> → il a vaincu</div><div><b>soñaba con</b> → il rêvait de</div><div><b>el ejército</b> → l'armée</div><div><b>la batalla</b> → la bataille</div>
+<div><b>los realistas</b> → les soldats du roi</div><div><b>los criollos</b> → les créoles</div><div><b>el sueño</b> → le rêve</div><div><b>la unidad</b> → l'unité</div>
+</div></div>
+<div class="tip"><h3>Méthode pour la question en français</h3>
+<ul>
+<li><b>Avant l'écoute :</b> lis toutes les questions, souligne les mots interrogatifs (¿quién? ¿cuándo? ¿dónde? ¿por qué?).</li>
+<li><b>1re écoute :</b> le thème général. <b>2e :</b> note les dates, nombres, lieux, noms propres. <b>3e :</b> complète.</li>
+<li><b>Note en abrégé</b> pendant l'écoute, ne rédige pas.</li>
+<li><b>Rédige avec la grille :</b> Qui ? Quand ? Où ? Quoi ? Pourquoi ? Une info par phrase.</li>
+<li>Ne laisse <b>jamais</b> une case vide : une info partielle rapporte toujours.</li>
+</ul></div>
+</div>
+</div></section>
+
+<!-- EX 4 -->
+<section class="band alt" id="ex4"><div class="in">
+<span class="tag">Exercice 4 · Grammaire</span>
+<h2>Le passé simple : deux tableaux et la liste des irréguliers</h2>
+<p>En espagnol, le passé simple (pretérito indefinido) sert tout le temps, même à l'oral, pour une action terminée dans le passé. Le piège principal : les <b>accents</b> sur le « yo » et le « él » des réguliers. Les irréguliers, eux, n'ont pas d'accent.</p>
+<div class="grid2">
+<div class="card"><h3>Verbes réguliers</h3>
+<div class="scroll"><table>
+<tr><th></th><th>-AR · luchar</th><th>-ER · nacer</th><th>-IR · vivir</th></tr>
+<tr><td>yo</td><td>luch<span class="e" style="color:var(--r);font-weight:700">é</span></td><td>nac<b style="color:var(--r)">í</b></td><td>viv<b style="color:var(--r)">í</b></td></tr>
+<tr><td>tú</td><td>luch<b style="color:var(--r)">aste</b></td><td>nac<b style="color:var(--r)">iste</b></td><td>viv<b style="color:var(--r)">iste</b></td></tr>
+<tr><td>él/ella/usted</td><td>luch<b style="color:var(--r)">ó</b></td><td>nac<b style="color:var(--r)">ió</b></td><td>viv<b style="color:var(--r)">ió</b></td></tr>
+<tr><td>nosotros</td><td>luch<b style="color:var(--r)">amos</b></td><td>nac<b style="color:var(--r)">imos</b></td><td>viv<b style="color:var(--r)">imos</b></td></tr>
+<tr><td>vosotros</td><td>luch<b style="color:var(--r)">asteis</b></td><td>nac<b style="color:var(--r)">isteis</b></td><td>viv<b style="color:var(--r)">isteis</b></td></tr>
+<tr><td>ellos/ellas/ustedes</td><td>luch<b style="color:var(--r)">aron</b></td><td>nac<b style="color:var(--r)">ieron</b></td><td>viv<b style="color:var(--r)">ieron</b></td></tr>
+</table></div>
+<p style="margin-top:10px"><b>-ER et -IR ont les mêmes terminaisons.</b> Une seule liste à retenir pour les deux.</p></div>
+<div class="card"><h3>Les irréguliers à base « U / I / J »</h3>
+<p>Terminaisons communes, <b>sans accent</b> : <b style="color:var(--r)">-e, -iste, -o, -imos, -isteis, -ieron</b></p>
+<div class="scroll"><table>
+<tr><th>Infinitif</th><th>Base</th><th>yo / él</th></tr>
+<tr><td>tener</td><td>tuv-</td><td>tuve / tuvo</td></tr>
+<tr><td>estar</td><td>estuv-</td><td>estuve / estuvo</td></tr>
+<tr><td>andar</td><td>anduv-</td><td>anduve / anduvo</td></tr>
+<tr><td>poder</td><td>pud-</td><td>pude / pudo</td></tr>
+<tr><td>poner</td><td>pus-</td><td>puse / puso</td></tr>
+<tr><td>saber</td><td>sup-</td><td>supe / supo</td></tr>
+<tr><td>hacer</td><td>hic-</td><td>hice / <b>hizo</b></td></tr>
+<tr><td>querer</td><td>quis-</td><td>quise / quiso</td></tr>
+<tr><td>venir</td><td>vin-</td><td>vine / vino</td></tr>
+<tr><td>decir</td><td>dij-</td><td>dije / dijo · <b>dijeron</b></td></tr>
+<tr><td>traer</td><td>traj-</td><td>traje / trajo · <b>trajeron</b></td></tr>
+<tr><td>conducir</td><td>conduj-</td><td>conduje / condujo · <b>condujeron</b></td></tr>
+</table></div>
+<p style="margin-top:10px">Après un <b>J</b>, « ellos » fait <b>-eron</b> et pas -ieron : dijeron, trajeron.</p></div>
+</div>
+<div class="grid3" style="margin-top:14px">
+<div class="card"><h3>Ser et ir : identiques</h3>
+<p class="es">fui, fuiste, fue, fuimos, fuisteis, fueron</p>
+<p class="fr">« Fue el padre de la patria » (ser) = « Fue a Dolores » (ir). C'est le contexte qui décide.</p></div>
+<div class="card"><h3>Dar et ver : sans accent</h3>
+<p class="es">di, diste, dio, dimos, disteis, dieron</p>
+<p class="es">vi, viste, vio, vimos, visteis, vieron</p>
+<p class="fr">« Los héroes que nos <b>dieron</b> patria » : c'est dar !</p></div>
+<div class="card"><h3>Pièges à l'oral et à l'écrit</h3>
+<ul>
+<li><b>e → i / o → u</b> à él et ellos (verbes en -ir) : pedir → pidió, pidieron · sentir → sintió · dormir → durmió · morir → <b>murió</b></li>
+<li><b>i → y</b> entre deux voyelles : leer → leyó · construir → construyó · caer → cayó</li>
+<li><b>Orthographe au « yo »</b> : buscar → busqué · llegar → llegué · empezar → empecé</li>
+<li>haber → <b>hubo</b> (il y eut)</li>
+</ul></div>
+</div>
+
+<h3 style="margin-top:28px">Entraînement : 12 verbes au hasard</h3>
+<p>Écris la forme au passé simple, puis « Corriger ». Les accents comptent : le quiz te prévient s'il en manque un.</p>
+<div class="bar"><button class="b" id="check" type="button">Corriger</button><button class="b o" id="newq" type="button">Nouvelle série</button><span class="score" id="score" aria-live="polite"></span></div>
+<div class="qz" id="quiz"></div>
+</div></section>
+
+<!-- BONUS -->
+<section class="band" id="bonus"><div class="in">
+<span class="tag">Bonus · Phrases qui rapportent</span>
+<h2>Les phrases de tes cours à recycler partout</h2>
+<p>Ces phrases viennent de tes documents. Place-en une ou deux dans tes réponses : vocabulaire précis plus passé simple, c'est exactement ce que le prof veut voir.</p>
+<div class="grid2">
+<div class="card"><h3>Conclusion de la séquence</h3>
+<p class="es">A principios del siglo XIX, las colonias españolas <mark>iniciaron</mark> las llamadas guerras de independencia.</p>
+<p class="es">Muchos territorios <mark>se independizaron</mark> de la corona española gracias a figuras de libertadores que <mark>fueron</mark> las voces de la unidad, de la independencia y del nacimiento de los estados latinoamericanos.</p>
+<p class="es">Gracias a su lucha, los estados americanos <mark>nacieron</mark> para ser naciones independientes y tener su propia identidad.</p>
+<p class="fr">Problématique : ¿Cómo nace un estado? → par la lutte de héros et héroïnes qui unissent le peuple contre la couronne espagnole.</p></div>
+<div class="card"><h3>Le tableau « El grito de Independencia »</h3>
+<p class="es">En el primer plano, podemos ver a Miguel Hidalgo, que <mark>fue</mark> un personaje muy importante de la independencia de la Nueva España.</p>
+<p class="es">Miguel Hidalgo levanta el puño para mostrar su protesta y el llamamiento a la sublevación del pueblo. La campanada simboliza esta sublevación.</p>
+<p class="es">En el segundo plano, vemos el grito del pueblo con las antorchas y el fuego. Los colores vivos como el rojo simbolizan la ira y la sangre.</p></div>
+<div class="card"><h3>Le musée de cire (doc 3)</h3>
+<p class="es">El museo permite a los visitantes conocer la historia de México y descubrir a los héroes que <mark>lucharon</mark> por la independencia: el cura Miguel Hidalgo, José María Morelos y Doña Josefa Ortiz de Domínguez.</p>
+<p class="es">Es una buena forma de recordar la historia e inculcar la historia del país.</p></div>
+<div class="card"><h3>Connecteurs pour faire « bonne copie »</h3>
+<div class="vocab">
+<div><b>primero / luego</b> → d'abord / ensuite</div><div><b>además</b> → de plus</div>
+<div><b>porque</b> → parce que</div><div><b>gracias a</b> → grâce à</div>
+<div><b>sin embargo</b> → cependant</div><div><b>a pesar de</b> → malgré</div>
+<div><b>por eso</b> → c'est pour cela que</div><div><b>en conclusión</b> → pour conclure</div>
+</div></div>
+</div>
+</div></section>
+
+<!-- PLAN -->
+<section class="band alt" id="plan"><div class="in">
+<span class="tag">Ce soir</span>
+<h2>Le plan de révision en 6 étapes</h2>
+<p>Coche au fur et à mesure (ça reste enregistré sur ton appareil). Le gros du temps va sur ce qui rapporte le plus : le Grito par cœur et les conjugaisons.</p>
+<div class="chk card" id="chk"></div>
+<div class="tip"><b>Le réflexe du jour J :</b> commence par l'exercice 2 et l'exercice 4 si tu as le choix de l'ordre. Ce sont les points que tu es sûre d'avoir, ça te met en confiance. Relis-toi à la fin uniquement pour les <b>accents</b> du passé simple et les <b>majuscules</b> des noms propres.</div>
+</div></section>
+
+<footer class="band foot"><div class="in">Fiche construite à partir de tes documents de cours (Grito de Dolores, doc 3, tableau, consignes). Les infos sur les Manuela et Bolívar sont les faits historiques classiques : si le texte du contrôle dit autre chose, c'est le texte qui a raison.</div></footer>
+
+<script>
+{
+const G=[
+["¿Qué celebra América?","América celebra su <mark>independencia</mark>.","L'Amérique célèbre son indépendance."],
+["¿Cuáles son los elementos básicos para celebrar este momento histórico?","Los <mark>fuegos artificiales</mark> y la entonación del <mark>himno nacional</mark>.","Les feux d'artifice et le chant de l'hymne national."],
+["¿De qué país se trata en el texto?","Se trata de <mark>México</mark>.","Il s'agit du Mexique."],
+["¿Quién es el Padre de la Patria?","El Padre de la Patria es <mark>Miguel Hidalgo y Costilla</mark>.","Le Père de la Patrie est Miguel Hidalgo y Costilla."],
+["¿Qué pasó el 16 de septiembre de 1810?","Miguel Hidalgo y Costilla <mark>llamó a la sublevación del pueblo</mark>.","Miguel Hidalgo y Costilla a appelé le peuple à se révolter."],
+["¿Cuál es el grito que se da tres veces?","<mark>¡Vivan los héroes que nos dieron patria! ¡Viva México!</mark>","Vive les héros qui nous ont donné une patrie ! Vive le Mexique !"],
+["¿Qué pasa durante la Noche Mexicana?","Cantan el <mark>himno nacional</mark> y hay <mark>fuegos artificiales, comida típica, música y baile</mark>.","On chante l'hymne national et il y a des feux d'artifice, de la nourriture, de la musique et de la danse."],
+["Finalmente, ¿qué celebra el Grito de Dolores?","El Grito de Dolores celebra <mark>el comienzo de la Guerra de Independencia</mark>.","Le Cri de Dolores célèbre le début de la guerre d'indépendance."]];
+const V=[["La independencia","L'indépendance"],["Los fuegos artificiales","Les feux d'artifice"],["El himno nacional","L'hymne national"],["El pueblo","Le peuple"],["La patria","La patrie"],["La comida típica","La nourriture traditionnelle"],["El comienzo","Le début"],["La guerra","La guerre"],["Los héroes","Les héros"],["La sublevación","Le soulèvement"]];
+const $=i=>document.getElementById(i);
+$('grito').innerHTML=G.map((g,i)=>`<button class="q" type="button" id="g${i}" aria-expanded="false"><span class="qq"><span class="n">${i+1}</span>${g[0]}</span><span class="h">Touche pour voir la réponse</span><span class="a"><span class="es">${g[1]}</span><br><span class="fr">${g[2]}</span></span></button>`).join('');
+$('gvoc').innerHTML=V.map(v=>`<div><b>${v[0]}</b> → ${v[1]}</div>`).join('');
+const cards=[...document.querySelectorAll('.q')];
+const set=(c,on)=>{c.classList.toggle('on',on);c.setAttribute('aria-expanded',on)};
+cards.forEach(c=>c.addEventListener('click',()=>set(c,!c.classList.contains('on'))));
+$('showAll').onclick=()=>cards.forEach(c=>set(c,true));
+$('hideAll').onclick=()=>cards.forEach(c=>set(c,false));
+
+const P=["yo","tú","él / ella","nosotros","vosotros","ellos / ellas"];
+const F={
+luchar:["luché","luchaste","luchó","luchamos","luchasteis","lucharon"],
+llamar:["llamé","llamaste","llamó","llamamos","llamasteis","llamaron"],
+celebrar:["celebré","celebraste","celebró","celebramos","celebrasteis","celebraron"],
+iniciar:["inicié","iniciaste","inició","iniciamos","iniciasteis","iniciaron"],
+levantar:["levanté","levantaste","levantó","levantamos","levantasteis","levantaron"],
+salvar:["salvé","salvaste","salvó","salvamos","salvasteis","salvaron"],
+nacer:["nací","naciste","nació","nacimos","nacisteis","nacieron"],
+vivir:["viví","viviste","vivió","vivimos","vivisteis","vivieron"],
+descubrir:["descubrí","descubriste","descubrió","descubrimos","descubristeis","descubrieron"],
+ser:["fui","fuiste","fue","fuimos","fuisteis","fueron"],
+ir:["fui","fuiste","fue","fuimos","fuisteis","fueron"],
+dar:["di","diste","dio","dimos","disteis","dieron"],
+ver:["vi","viste","vio","vimos","visteis","vieron"],
+tener:["tuve","tuviste","tuvo","tuvimos","tuvisteis","tuvieron"],
+estar:["estuve","estuviste","estuvo","estuvimos","estuvisteis","estuvieron"],
+poder:["pude","pudiste","pudo","pudimos","pudisteis","pudieron"],
+poner:["puse","pusiste","puso","pusimos","pusisteis","pusieron"],
+saber:["supe","supiste","supo","supimos","supisteis","supieron"],
+hacer:["hice","hiciste","hizo","hicimos","hicisteis","hicieron"],
+querer:["quise","quisiste","quiso","quisimos","quisisteis","quisieron"],
+venir:["vine","viniste","vino","vinimos","vinisteis","vinieron"],
+decir:["dije","dijiste","dijo","dijimos","dijisteis","dijeron"],
+traer:["traje","trajiste","trajo","trajimos","trajisteis","trajeron"],
+pedir:["pedí","pediste","pidió","pedimos","pedisteis","pidieron"],
+morir:["morí","moriste","murió","morimos","moristeis","murieron"],
+leer:["leí","leíste","leyó","leímos","leísteis","leyeron"],
+buscar:["busqué","buscaste","buscó","buscamos","buscasteis","buscaron"],
+llegar:["llegué","llegaste","llegó","llegamos","llegasteis","llegaron"]};
+const strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let items=[];
+const hot=window.claude?.hot;
+const snap=()=>({items,vals:items.map((_,i)=>$('qa'+i)?.value||'')});
+const build=(saved)=>{
+const keys=Object.keys(F),seen=new Set();items=saved?.items?.length?saved.items.filter(x=>F[x[0]]):[];
+while(items.length<12){const v=keys[Math.floor(Math.random()*keys.length)],p=Math.floor(Math.random()*6),k=v+p;if(seen.has(k))continue;seen.add(k);items.push([v,p])}
+$('quiz').innerHTML=items.map(([v,p],i)=>`<div class="qi" id="qi${i}"><label for="qa${i}"><b>${v}</b> · ${P[p]}</label><input id="qa${i}" autocomplete="off" autocapitalize="off" spellcheck="false" lang="es"><span class="fb" id="fb${i}"></span></div>`).join('');
+$('score').textContent='';
+saved?.vals?.forEach((x,i)=>{if($('qa'+i))$('qa'+i).value=x});
+};
+$('quiz').addEventListener('input',()=>hot?.snapshot(snap));
+$('check').onclick=()=>{
+let ok=0;
+items.forEach(([v,p],i)=>{
+const w=F[v][p],a=$('qa'+i).value.trim().toLowerCase(),row=$('qi'+i),fb=$('fb'+i);
+row.classList.remove('ok','ko');
+if(!a){row.classList.add('ko');fb.textContent='Réponse : '+w;return}
+if(a===w){ok++;row.classList.add('ok');fb.textContent='Parfait.'}
+else if(strip(a)===strip(w)){row.classList.add('ko');fb.textContent='Presque ! Il manque ou il y a un accent en trop : '+w}
+else{row.classList.add('ko');fb.textContent='Réponse : '+w}
+});
+$('score').textContent=ok+' / '+items.length;
+};
+$('newq').onclick=()=>{build();hot?.snapshot(snap)};
+hot?.ready?hot.ready(d=>build(d)):build(hot?.data);
+
+const C=["Grito de Dolores : réciter les 8 réponses à voix haute, carte cachée, jusqu'à 8/8 deux fois de suite",
+"Écrire les 8 réponses sur une feuille, de mémoire, puis corriger (orthographe : Hidalgo y Costilla, sublevación, himno)",
+"Passé simple : réécrire les 2 tableaux de terminaisons sans regarder",
+"Faire le quiz 3 fois avec au moins 11/12, attention aux accents",
+"Manuelas : pour chacune, dire nom + rôle + une preuve de courage en espagnol",
+"Bolívar : raconter sa vie en français en 1 minute (dates, pays libérés, rêve d'unité)"];
+let st={};try{st=JSON.parse(localStorage.getItem('rev-sec2')||'{}')}catch(e){}
+$('chk').innerHTML=C.map((c,i)=>`<label><input type="checkbox" id="c${i}"${st[i]?' checked':''}><span>${c}</span></label>`).join('');
+C.forEach((c,i)=>$('c'+i).addEventListener('change',e=>{st[i]=e.target.checked;try{localStorage.setItem('rev-sec2',JSON.stringify(st))}catch(_){}}));
+}
+</script>
+</body>
+</html>
